@@ -20,7 +20,7 @@ export default function TokenPage() {
         <div className="wrap grid max-w-[980px] gap-5">
           <Reveal className="card pad grid gap-4">
             <div className="flex items-center gap-4">
-              <img src="/brand/mark-tile.webp?v=2ad7be7e" alt={`${BRAND.symbol} token logo`} width={56} height={56} className="rounded-[4px]" data-testid="token-logo" />
+              <img src="/brand/mark-tile.webp?v=740b6d8d" alt={`${BRAND.symbol} token logo`} width={56} height={56} className="rounded-[4px]" data-testid="token-logo" />
               <div>
                 <p className="m-0 text-[20px]">{BRAND.tokenName}</p>
                 <p className="label-sm m-0">{BRAND.symbol}</p>

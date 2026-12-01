@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BRAND } from "@/config/brand";
 
-// Install metadata with the placeholder tile (black ground, green mark).
+// Install metadata with the owner's tile (dark ground, green mark).
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${BRAND.name}: ${BRAND.slogan.replace(/\.$/, "")}`,

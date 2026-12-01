@@ -1,16 +1,30 @@
 /*
- * Noctiq mark (placeholder until the owner's files arrive; referensi/tools/apply-owner-assets.mjs swaps it): three bars of
- * shrinking length, three attempts drawing on one budget, stopped by a vertical cap line. Drawn inline so it follows the theme.
+ * Noctiq mark: the owner's artwork (public/brand/mark.webp, written by referensi/tools/apply-owner-assets.mjs) drawn as a CSS
+ * mask filled with the site green, so it stays one crisp colour on every dark surface. The ?v= is the file's sha256 prefix.
  */
+const MARK_URL = "url(/brand/mark.webp?v=b513270f)";
+
 export function MarkGlyph({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="9" y="14" width="38" height="8" rx="1.5" fill="var(--g)" />
-      <rect x="9" y="28" width="28" height="8" rx="1.5" fill="var(--g)" fillOpacity="0.72" />
-      <rect x="9" y="42" width="38" height="8" rx="1.5" fill="#fff" fillOpacity="0.16" />
-      <rect x="9" y="42" width="16" height="8" rx="1.5" fill="#fff" />
-      <rect x="51" y="9" width="3.5" height="46" rx="1" fill="#fff" />
-    </svg>
+    <span
+      aria-hidden="true"
+      data-testid="brand-mark"
+      style={{
+        display: "inline-block",
+        flex: "none",
+        width: size,
+        height: size,
+        backgroundColor: "var(--g)",
+        WebkitMaskImage: MARK_URL,
+        maskImage: MARK_URL,
+        WebkitMaskSize: "contain",
+        maskSize: "contain",
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+        WebkitMaskPosition: "center",
+        maskPosition: "center",
+      }}
+    />
   );
 }
 
