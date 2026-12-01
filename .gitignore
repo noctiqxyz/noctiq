@@ -1,0 +1,28 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/.next-e2e*/
+/out/
+/build
+
+# env files (never committed)
+.env*
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# Python runtime copied from node_modules/pyodide at install/build time (scripts/copy-pyodide.mjs)
+/public/pyodide/
+
+# foundry
+/contracts/lib/
+/contracts/out/
+/contracts/cache/
+/contracts/broadcast/
