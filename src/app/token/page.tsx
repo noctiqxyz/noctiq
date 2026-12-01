@@ -8,14 +8,14 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   path: "/token",
   title: `${BRAND.symbol} | ${BRAND.name}`,
-  description: `${BRAND.symbol} is the community token of ${BRAND.name} on ${CHAIN.name}. Running tasks and recording attempts work without it; token features are a Concept.`,
+  description: `${BRAND.symbol} is the ${BRAND.name} token on ${CHAIN.name}. Running tasks and recording attempts work without it; token features are a Concept.`,
 });
 
 export default function TokenPage() {
   const chart = chartUrl(BRAND.ca);
   return (
     <>
-      <PageHead kicker="Token" title={[`${BRAND.symbol},`, "the community token."]} lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ETH). Launchpad: TBA.`} />
+      <PageHead kicker="Token" title={[`${BRAND.symbol},`, "the project token."]} lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ETH). Launchpad: TBA.`} />
       <section className="sec" style={{ paddingTop: 40 }}>
         <div className="wrap grid max-w-[980px] gap-5">
           <Reveal className="card pad grid gap-4">
@@ -51,7 +51,7 @@ export default function TokenPage() {
             </ul>
             <p className="muted mt-4 mb-0 text-[14px]">
               Not built. It comes only after the metering and the cap have proven themselves in use. Today a task is priced in ETH per second or at 0 (budget only), and running Python, recording attempts and reading bills work without{" "}
-              {BRAND.symbol}. {BRAND.symbol} is a community token; nothing here is a promise of price, returns or any payout, and nothing here is advice.
+              {BRAND.symbol}. {BRAND.symbol} is the project's token; nothing here is a promise of price, returns or any payout, and nothing here is advice.
             </p>
           </Reveal>
         </div>

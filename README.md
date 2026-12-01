@@ -107,7 +107,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$NOCTIQ is the community token of Noctiq on Robinhood Chain. Contract address: announced on https://noctiq.xyz at launch. It has no promised value. Planned (not built): paying for compute credits with $NOCTIQ.
+$NOCTIQ is the Noctiq token on Robinhood Chain. Contract address: announced on https://noctiq.xyz at launch. It has no promised value. Planned (not built): paying for compute credits with $NOCTIQ.
 
 ## Deploy your own
 
