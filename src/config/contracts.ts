@@ -7,15 +7,15 @@ import { isAddress } from "@/config/brand";
  *           starts an attempt (reserves what is left) and finishes it (duration capped at that reserve, status, output hash);
  *           ETH held for a priced task moves to the runner per attempt and the rest back to the manager, both by withdraw().
  *           No owner, no admin, no fee, no upgrade.
- * NOT DEPLOYED YET: the owner deploys it from the local /deploy page, then pastes the address, block and tx here.
- * Python runs in the browser without it; recording attempts and reading bills need it.
+ * Deployed on Robinhood Chain mainnet on 2 Dec 2026 by 0x1885e390e7b1a91e178be1bb8993d60f314f82ba (gas used 2,564,318).
+ * Check it with: npm run verify-deployment -- --ledger <ledger> --ledger-tx <tx>
  */
 const DEPLOYED = {
-  ledger: "",
+  ledger: "0xbbb6b6007a1b3bcfd0155abb60e99a0ef8d12c0a",
   /** Block of the deployment transaction (log scans start here). */
-  block: 0,
+  block: 127984011,
   /** Creation transaction. */
-  tx: "",
+  tx: "0x911ba6da68c0c855af2a101563fe6059e71662d58eda3677e75e24c859dcb287",
 };
 
 /**
