@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BRAND } from "@/config/brand";
 import { EXAMPLES } from "@/lib/runner/examples";
 import { FAQ } from "@/lib/faq";
-import { faqLd, appLd } from "@/lib/seo";
+import { faqLd, appLd, pageMeta, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroField } from "@/components/home/HeroField";
 import { BudgetRuler } from "@/components/home/BudgetRuler";
@@ -14,6 +14,8 @@ import { Lines, Reveal, Scrub } from "@/components/site/Reveal";
 import { BlockChip } from "@/components/site/BlockChip";
 import { CheckIcon, ClockIcon, CodeIcon, KeyIcon, ListIcon, PlusIcon, ReceiptIcon, ShieldIcon, UsersIcon, BoltIcon } from "@/components/site/Icons";
 import { formatWei, holdFor } from "@/lib/ledger/math";
+
+export const metadata = pageMeta({ path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION });
 
 const RUNS_ON = [
   ["Pyodide 314", "CPython in WebAssembly"],
