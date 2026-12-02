@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHead } from "@/components/site/PageHead";
 import { CaBox } from "@/components/site/CaCopy";
 import { Reveal } from "@/components/site/Reveal";
-import { BRAND, CHAIN, TOKEN, buyUrl, chartUrl } from "@/config/brand";
+import { BRAND, CHAIN, LAUNCHPAD, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -15,7 +15,7 @@ export default function TokenPage() {
   const chart = chartUrl(BRAND.ca);
   return (
     <>
-      <PageHead kicker="Token" title={[`${BRAND.symbol},`, "the project token."]} lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ETH). Launchpad: TBA.`} />
+      <PageHead kicker="Token" title={[`${BRAND.symbol},`, "the project token."]} lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ETH). Launchpad: ${TOKEN.isLive ? LAUNCHPAD.name : "TBA"}.`} />
       <section className="sec" style={{ paddingTop: 40 }}>
         <div className="wrap grid max-w-[980px] gap-5">
           <Reveal className="card pad grid gap-4">
