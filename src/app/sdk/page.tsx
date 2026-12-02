@@ -111,7 +111,7 @@ export default function SdkPage() {
               <dt>/api/abi</dt>
               <dd>contract name, chain id, address, ABI</dd>
               <dt>/api/proof</dt>
-              <dd>chain id from the RPC, head block, ledger address and code, event counts, commit</dd>
+              <dd>chain id from the RPC, head block, ledger address and code, event counts, the private deploy commit (not a public commit id)</dd>
               <dt>/api/health</dt>
               <dd>short liveness answer</dd>
             </dl>

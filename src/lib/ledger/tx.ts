@@ -21,8 +21,8 @@ export async function readAttempts(id: bigint, count: number): Promise<Attempt[]
   return read<Attempt[]>({ to: CONTRACTS.ledger, abi: LEDGER_ABI, fn: "getAttempts", args: [id, 1, count] });
 }
 
-export async function readBits(fn: "checkOpen" | "checkStart" | "checkFinish" | "checkClose" | "checkManage", args: readonly unknown[]): Promise<bigint> {
-  return read<bigint>({ to: CONTRACTS.ledger, abi: LEDGER_ABI, fn, args });
+export async function readBits(fn: "checkOpen" | "checkStart" | "checkFinish" | "checkClose" | "checkManage", args: readonly unknown[], block?: string): Promise<bigint> {
+  return read<bigint>({ to: CONTRACTS.ledger, abi: LEDGER_ABI, fn, args }, block);
 }
 
 export async function readOwed(who: string): Promise<bigint> {

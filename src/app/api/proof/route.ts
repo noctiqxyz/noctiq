@@ -5,6 +5,7 @@ import { getStore } from "@/lib/server/store";
 import { ledgerView } from "@/lib/server/ledger";
 import { headBlock, rpcBatch } from "@/lib/server/chainread";
 import { ok } from "@/lib/server/respond";
+import { deployCommit } from "@/lib/server/buildinfo";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -12,7 +13,8 @@ export const maxDuration = 30;
 /*
  * GET /api/proof — what anyone can check about this deployment in one request: chain id answered by the RPC, latest block, the
  * ledger address with whether code is there, totals and event counts from the ledger's own logs (with the scanned range and any
- * gaps), the token address, the build's commit and the source repository. Linked from llms.txt and the footer.
+ * gaps), the token address, the source repository and the commit of the private deploy repository (labelled as such: it is not
+ * a public commit). Linked from llms.txt and the footer.
  */
 export async function GET(request: Request) {
   if (!(await allowPublic(getStore(), request, "proof", 20, 600))) return tooMany();
@@ -56,8 +58,8 @@ export async function GET(request: Request) {
       ledger: book,
       pythonRunner: "Pyodide in a Web Worker in the visitor's browser (served from this site under /pyodide/); hard stop = worker terminated at the cap",
       token: { symbol: BRAND.symbol, address: TOKEN.isLive ? BRAND.ca : null, status: TOKEN.isLive ? "live" : "TBA" },
-      source: { repository: hasGithub ? BRAND.github : null },
-      commit: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT ?? null,
+      source: { repository: hasGithub ? BRAND.github : null, note: hasGithub ? "The public repository is a copy of the deployed code pushed separately (without private working notes); its commit ids differ from deployCommit." : null },
+      deployCommit: deployCommit(),
       readAt: Date.now(),
     },
     10,

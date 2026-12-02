@@ -93,7 +93,7 @@ export const appLd = {
   url: BRAND.url,
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Any (web browser)",
-  description: `Shared compute budgets for agent tasks on ${CHAIN.name}: Python attempts run in the browser and stop at the cap; NoctiqRetryBudget records every attempt's duration, cost, status and output hash.`,
+  description: `Shared compute budgets for agent tasks on ${CHAIN.name}: Python attempts run in the browser and stop at the cap; for a task opened on chain, NoctiqRetryBudget records each attempt's duration, cost, status and output hash.`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@id": `${BRAND.url}/#org` },
 };

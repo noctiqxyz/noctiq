@@ -3,12 +3,13 @@ import { allowPublic, tooMany } from "@/lib/guard";
 import { getStore } from "@/lib/server/store";
 import { rpcBatch } from "@/lib/server/chainread";
 import { ok } from "@/lib/server/respond";
+import { deployCommit } from "@/lib/server/buildinfo";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 15;
 
 /*
- * GET /api/health: a short liveness answer (chain id from the RPC and the build's commit). The probe is memoised for 10 s and
+ * GET /api/health: a short liveness answer (chain id from the RPC and the commit of the private deploy repository). The probe is memoised for 10 s and
  * single-flight, so a burst of health checks costs one RPC call. The full picture, with the ledger and its events, is /api/proof.
  */
 let last: { at: number; chainId: number | null } | null = null;
@@ -37,7 +38,7 @@ export async function GET(request: Request) {
       ok: chainId === CHAIN.id,
       chainId,
       expectedChainId: CHAIN.id,
-      commit: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT ?? null,
+      deployCommit: deployCommit(),
       proof: "/api/proof",
     },
     10,

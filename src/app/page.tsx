@@ -219,7 +219,7 @@ export default function Home() {
         <div className="wrap">
           <SecTop icon={<ReceiptIcon size={16} />} kicker="How one budget works" right="NoctiqRetryBudget" />
           <div className="mb-14 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <Lines className="h2 max-w-[820px]" lines={["Every attempt of a task", "draws from one shared budget,", "and the chain keeps the bill."]} />
+            <Lines className="h2 max-w-[820px]" lines={["Every attempt of a task", "draws from one shared budget;", "open it on chain to keep the bill."]} />
             <Reveal>
               <Btn href="/method" tone="dark">
                 Read the rules

@@ -1,6 +1,6 @@
 # Noctiq
 
-Noctiq is for people who run AI agents and want to cap what one task can spend on compute, including its retries. An agent can fail on a task twice and succeed on the third try; if the limit sits on each session, each try can stay under it while the task as a whole costs more than intended. Noctiq gives the task one budget that every attempt draws from, stops a run the moment that budget is used up, and keeps each attempt's time, cost, status and output hash on Robinhood Chain where anyone can read the bill.
+Noctiq is for people who run AI agents and want to cap what one task can spend on compute, including its retries. An agent can fail on a task twice and succeed on the third try; if the limit sits on each session, each try can stay under it while the task as a whole costs more than intended. Noctiq gives the task one budget that every attempt draws from, stops a run the moment that budget is used up, and, for a task opened on Robinhood Chain, keeps each attempt's time, cost, status and output hash there where anyone can read the bill.
 
 Compute budgets for AI agents. Cap each task, track every retry, and check the bill.
 
@@ -9,7 +9,7 @@ Compute budgets for AI agents. Cap each task, track every retry, and check the b
 This repository is the working code behind https://noctiq.xyz.
 
 - **Python really runs, in your browser.** The runner page loads Pyodide (CPython compiled to WebAssembly, served by the site itself) in a Web Worker and runs the script you see. The worker is terminated when the task's remaining budget hits zero: that is the hard stop. Loading the interpreter is not counted. Times are wall-clock milliseconds on your device.
-- **The ledger is a contract, `NoctiqRetryBudget`, live on Robinhood Chain at `0xbbb6b6007a1b3bcfd0155abb60e99a0ef8d12c0a`** (deployed 2 December 2026, block 127984011, source verified on Blockscout). Attempts can run in the browser only or be recorded on chain; the dry run shows the exact calldata before any wallet opens. Every run is real; no placeholder data is shown anywhere.
+- **The ledger is a contract, `NoctiqRetryBudget`, live on Robinhood Chain at `0xbbb6b6007a1b3bcfd0155abb60e99a0ef8d12c0a`** (deployed 2 December 2026, block 127984011, source verified on Blockscout). Attempts can run in the browser only or be recorded on chain when you open a task there; the dry run shows the exact calldata and asks the contract's check view before any wallet opens. As of 2 December 2026 no task has been opened on the live contract yet; `/tasks` lists them from its events once one is. Every run is real; no placeholder data is shown anywhere.
 - **The chain does not measure compute.** It records what the named runner reports, cuts any report above the attempt's reserved allowance, and enforces the order of attempts, who may report, and the money. A runner can over-report up to the allowance; the cap is the most a task can ever bill.
 - **Money is optional.** With a price of 0 the ledger records time only. With a price in ETH per second, the manager holds budget × price in the contract; the runner earns per attempt and the rest returns to the manager. There is no owner, admin, fee, pause or upgrade.
 - **Planned, not built:** buying compute credits with the $NOCTIQ token. Nothing here promises a value for $NOCTIQ.
@@ -50,9 +50,9 @@ The fork tests run only against a Robinhood Chain fork: `forge test --match-cont
 
 ### What was checked for this snapshot
 
-1 December 2026 (UTC), Node.js 25.8.2, forge 1.5.1, rechecked 2 December 2026 after the mainnet deployment:
+1 December 2026 (UTC), Node.js 25.8.2, forge 1.5.1, rechecked 2 December 2026 after the mainnet deployment and again after the latest change:
 
-- `npm run typecheck`: exit 0. `npm test`: 46 pass, 0 fail (budget rules, hashes, reason bits read from the Solidity source, the event book, the relay, rate limits, fees, verify-deployment rules, the CLI helpers).
+- `npm run typecheck`: exit 0. `npm test`: 48 pass, 0 fail (budget rules, hashes, reason bits read from the Solidity source, the event book, the relay, rate limits, fees, the deploy-commit label, verify-deployment rules, the CLI helpers).
 - `npm run build`: 22 routes.
 - `forge test`: 32 passed: 28 unit, hostile and fuzz tests (1,024 runs each), 2 invariants (64 runs × 64 calls, balance covers obligations and the budget is never overrun), 2 fork tests that return early without a fork.
 - `forge test --match-contract Fork` on a Robinhood Chain fork (chain 4663): 2 passed; deployment cost about 2.32 million gas in-test.
@@ -124,7 +124,7 @@ $NOCTIQ is the Noctiq token on Robinhood Chain. Contract address: announced on h
 | `STORE_KEY_PREFIX` | Key prefix in that store | text, default `noctiq:` |
 
 3. Contract: the site reads the live deployment above. To use your own, deploy `NoctiqRetryBudget` (no constructor arguments) with Foundry from `contracts/`, put its address, block and transaction into `src/config/contracts.ts`, then run `npm run verify-deployment`.
-4. After the deploy: `/` returns 200, `/api/health` says `"ok": true`, `/api/proof` shows `chainIdFromRpc` 4663 and the ledger with code.
+4. After the deploy: `/` returns 200, `/api/health` says `"ok": true`, `/api/proof` shows `chainIdFromRpc` 4663 and the ledger with code. `deployCommit` in both is the commit of the repository the host built from, labelled `private`; it is not a commit id of this public repository, which is a copy of the same code pushed separately.
 
 ## Contributing
 

@@ -304,6 +304,8 @@ export function RunConsole() {
     };
   }, [wallet.address, priceWei, budgetOk, mode, chain, sHash, example, version, runner, budgetMs]);
 
+  // After the third browser attempt (or once the browser task has ended) the contract check is shown open and already asked.
+  const askContract = mode === "local" && local !== null && (local.attempts.length >= 3 || taskState(local) !== "open");
   const shownOut = shown ? outs[shown] : null;
   const nextVersion = version + 1 < example.versions.length ? version + 1 : null;
 
@@ -491,7 +493,7 @@ export function RunConsole() {
                 Ledger events
               </a>
             ) : (
-              <span className="label-sm">{mode === "local" ? "this tab only" : "none yet"}</span>
+              <span className="label-sm">{mode === "local" ? "this tab only" : "none on chain yet"}</span>
             )}
           </div>
           <div className="scroll-x">
@@ -548,7 +550,7 @@ export function RunConsole() {
                         </tr>
                       );
                     })
-                  : (local?.attempts ?? []).map((a) => {
+                  : (mode === "local" ? (local?.attempts ?? []) : []).map((a) => {
                       const key = `local:${a.n}`;
                       return (
                         <tr key={key} className="fresh">
@@ -602,7 +604,12 @@ export function RunConsole() {
           ) : null}
         </div>
 
-        <DryRun call={dry} deployed={deployed} />
+        <DryRun
+          call={dry}
+          deployed={deployed}
+          ask={askContract && deployed}
+          lead={askContract && deployed ? "Recording this task on chain starts with the openTask call below. Before any wallet is involved, the live contract has been asked whether it would accept it:" : undefined}
+        />
       </section>
     </div>
   );

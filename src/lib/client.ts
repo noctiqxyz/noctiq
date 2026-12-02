@@ -135,8 +135,8 @@ export type Read = { to: string; abi: Abi; fn: string; args?: readonly unknown[]
 
 export const encodeRead = (r: Read) => encodeFunctionData({ abi: r.abi, functionName: r.fn, args: r.args ?? [] } as never);
 
-export async function read<T>(r: Read): Promise<T> {
-  const raw = await rpcCall<`0x${string}`>("eth_call", [{ to: r.to, data: encodeRead(r) }, "latest"]);
+export async function read<T>(r: Read, block: string = "latest"): Promise<T> {
+  const raw = await rpcCall<`0x${string}`>("eth_call", [{ to: r.to, data: encodeRead(r) }, block]);
   return decodeFunctionResult({ abi: r.abi, functionName: r.fn, data: raw } as never) as T;
 }
 
